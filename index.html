@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobi Social - Log in or Sign up</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-body">
+  <main class="login-wrap">
+    <section class="login-left">
+      <h1 class="wordmark">mobi social</h1>
+      <p class="tagline">Mobi Social helps you connect and share with the people in your life.</p>
+      <p class="credit-line">Created by Muhammad Mubashir Ameen Sanjrani Baloch</p>
+    </section>
+    <section class="login-right">
+      <div class="card login-card">
+        <form id="login-form" novalidate>
+          <label class="sr-only" for="login-id">Username or mobile number</label>
+          <input id="login-id" type="text" placeholder="Username or mobile number" autocomplete="username">
+          <label class="sr-only" for="login-pass">Password</label>
+          <input id="login-pass" type="password" placeholder="Password" autocomplete="current-password">
+          <p class="form-error" id="login-error" role="alert"></p>
+          <button type="submit" class="btn btn-primary btn-block">Log in</button>
+          <a href="#" class="forgot" id="forgot-link">Forgotten password?</a>
+          <hr>
+          <button type="button" class="btn btn-success" id="signup-btn">Create new account</button>
+        </form>
+      </div>
+      <p class="login-note">Demo accounts: <strong>sheru</strong>, <strong>ayan</strong>, <strong>haseeb</strong> — password: <strong>123456</strong></p>
+    </section>
+  </main>
+
+  <!-- Sign up modal -->
+  <div class="modal-backdrop" id="signup-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="signup-title">
+      <div class="modal-head">
+        <h2 id="signup-title">Sign Up</h2>
+        <button class="icon-btn" id="signup-close" aria-label="Close">&times;</button>
+      </div>
+      <p class="modal-sub">It's quick and easy.</p>
+      <form id="signup-form" novalidate>
+        <div class="name-row">
+          <input id="su-name" placeholder="Full name" required>
+          <input id="su-username" placeholder="Username" required>
+        </div>
+        <input id="su-pass" type="password" placeholder="New password" required>
+        <label class="field-label" for="su-country">Country</label>
+        <select id="su-country">
+          <option value="Pakistan">Pakistan</option>
+          <option value="India">India</option>
+          <option value="United Arab Emirates">United Arab Emirates</option>
+          <option value="Saudi Arabia">Saudi Arabia</option>
+          <option value="United Kingdom">United Kingdom</option>
+          <option value="United States">United States</option>
+        </select>
+        <label class="field-label" for="su-mobile">Mobile number (e.g. 03001234567 or +923001234567)</label>
+        <input id="su-mobile" inputmode="tel" placeholder="03001234567" required>
+        <p class="form-error" id="signup-error" role="alert"></p>
+        <button type="submit" class="btn btn-success btn-block" id="su-submit">Sign Up</button>
+      </form>
+      <!-- OTP step -->
+      <form id="otp-form" hidden novalidate>
+        <p id="otp-hint">Enter the 6-digit code we sent to your mobile number.</p>
+        <input id="otp-code" inputmode="numeric" maxlength="6" placeholder="______">
+        <p class="form-error" id="otp-error" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-block">Verify &amp; Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
