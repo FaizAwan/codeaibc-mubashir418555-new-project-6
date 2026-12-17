@@ -29,9 +29,22 @@
   const modal = $('signup-modal');
   let pending = null; /* {name, username, pass, country, mobile, otp} */
 
+  /* Close the signup modal and reset it back to the login screen */
+  function backToLogin() {
+    modal.hidden = true;
+    $('signup-form').hidden = false;
+    $('otp-form').hidden = true;
+    $('signup-error').textContent = '';
+    $('otp-error').textContent = '';
+    pending = null;
+    $('login-id').focus();
+  }
+
   $('signup-btn').addEventListener('click', () => { modal.hidden = false; $('su-name').focus(); });
-  $('signup-close').addEventListener('click', () => { modal.hidden = true; });
-  modal.addEventListener('click', e => { if (e.target === modal) modal.hidden = true; });
+  $('signup-close').addEventListener('click', backToLogin);
+  $('signup-back').addEventListener('click', backToLogin);
+  modal.addEventListener('click', e => { if (e.target === modal) backToLogin(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) backToLogin(); });
 
   $('signup-form').addEventListener('submit', e => {
     e.preventDefault();
