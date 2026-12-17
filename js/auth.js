@@ -6,6 +6,8 @@
   /* Auto-fill remembered username */
   const sess = Store.getSession();
   if (sess && sess.remember && sess.login) $('login-id').value = sess.login;
+  /* If already logged in, show a direct link to the app */
+  if (sess && sess.userId && Store.user(sess.userId)) $('continue-link').hidden = false;
 
   $('login-form').addEventListener('submit', e => {
     e.preventDefault();
@@ -19,6 +21,15 @@
     Store.setSession(res.user.id, true); /* always remember username for next login */
     location.href = 'app.html';
   });
+
+  /* One-click demo account links */
+  document.querySelectorAll('.demo-link').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const res = Store.login(a.dataset.demo, '123456');
+    if (res.error) { $('login-error').textContent = res.error; return; }
+    Store.setSession(res.user.id, true);
+    location.href = 'app.html';
+  }));
 
   $('forgot-link').addEventListener('click', e => {
     e.preventDefault();

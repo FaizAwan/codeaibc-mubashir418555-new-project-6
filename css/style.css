@@ -53,6 +53,9 @@ img { max-width: 100%; display: block; }
 .login-card hr { border: none; border-top: 1px solid var(--border); margin: 8px 0 20px; }
 .login-card .btn-success { display: block; margin: 0 auto; }
 .login-note { text-align: center; margin-top: 16px; color: var(--muted); font-size: 13px; }
+.demo-links { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+.demo-link { background: var(--surface); box-shadow: var(--shadow); border-radius: 20px; padding: 7px 14px; font-size: 13px; font-weight: 600; }
+.demo-link:hover { background: #E7F3FF; }
 @media (min-width: 900px) { .login-wrap { grid-template-columns: 1.2fr 1fr; } }
 
 /* ===== Modal ===== */
